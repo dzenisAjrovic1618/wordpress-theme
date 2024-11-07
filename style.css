@@ -1,78 +1,15 @@
 /*
-Theme Name: Moj projekat
-Theme URI: https://example.com/my-custom-theme
-Description: Projekat iz predmeta "Multimedijalni sistemi"
-Author: Dzenis Ajrovic
-Author URI: https://example.com
+Theme Name: Restaurant Booking Theme
+Theme URI: http://example.com/restaurant-theme
+Author: Dein Name
+Author URI: http://example.com
+Description: A WordPress Theme for Restaurants
 Version: 1.0
 License: GNU General Public License v2 or later
-License URI: https://www.gnu.org/licenses/gpl-2.0.html
-Text Domain: bookings
-Tags: custom-background
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Tags: restaurant, food, business, responsive, bookings
+Text Domain: restaurant-theme
 */
-
-/* .container {
-    display: flex; 
-    width: 100%; 
-    gap: 10px;
-}
-
-.myContainer{
-flex: 1; 
-background-color: #bfbfbf; 
-padding: 20px;
-} */
-
-/* CSS for the front-page.php
-
-.homepage-content {
-    text-align: center;
-    padding: 50px;
-}
-
-.homepage-content h1 {
-    font-size: 3em;
-    color: #333;
-}
-
-.homepage-content p {
-    font-size: 1.2em;
-    color: #666;
-}
-
-.latest-posts {
-    margin-top: 30px;
-}
-
-.latest-posts h2 {
-    font-size: 2em;
-    color: #0073aa;
-}
-
-.latest-posts ul {
-    list-style-type: none;
-    padding: 0;
-}
-
-.latest-posts li {
-    margin-bottom: 20px;
-}
-
-.latest-posts a {
-    font-size: 1.5em;
-    color: #0073aa;
-    text-decoration: none;
-}
-
-.view-all-posts-button {
-    display: inline-block;
-    padding: 10px 20px;
-    background-color: #0073aa;
-    color: #fff;
-    text-decoration: none;
-    border-radius: 5px;
-    margin-top: 20px;
-} */
 
 /* Allgemeine Stile */
 body {
