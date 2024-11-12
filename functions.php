@@ -2,9 +2,14 @@
 
 function restaurant_enqueue_scripts() {
     wp_enqueue_style('restaurant-style', get_stylesheet_uri());
-    wp_enqueue_script('custom-script', get_template_directory_uri() . '/js/custom.js', array(), '1.0.0', true);
 }
 add_action('wp_enqueue_scripts', 'restaurant_enqueue_scripts');
+
+
+// CUSTOMIZER.PHP
+require get_template_directory() . '/customizer.php';
+
+// Weitere Theme-spezifische Funktionen hier
 
 function restaurant_theme_setup() {
     add_theme_support('menus');
@@ -26,4 +31,10 @@ function restaurant_widgets_init() {
 }
 add_action('widgets_init', 'restaurant_widgets_init');
 
-?>
+//navbar
+function register_my_menu() {
+    register_nav_menus(array(
+        'primary-menu' => __('Primary Menu', 'my-theme')
+    ));
+}
+add_action('init', 'register_my_menu');
