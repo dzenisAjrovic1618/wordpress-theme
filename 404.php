@@ -10,7 +10,6 @@ get_header(); // Include the WordPress header
         Back to Home
     </a>
 </div>
-
 <?php
 get_footer(); // Include the WordPress footer
 ?>

@@ -1,18 +1,29 @@
-<footer style="background-color: <?php echo get_theme_mod('footer_background_color', '#333333'); ?>;">
-        <?php if (get_theme_mod('footer_logo')) : ?>
-            <div class="footer-logo">
-                <img src="<?php echo esc_url(get_theme_mod('footer_logo')); ?>" alt="Footer Logo">
-            </div>
-        <?php endif; ?>
+<?php
+/**
+ * Footer template
+ */
+?>
+<footer id="colophon">
+    <div class="site-info">
+        <p>&copy; <?php echo date('Y'); ?> - The Gourmet Table</p>
+    </div>
+    <div class="">
+        
+    </div>
+</footer>
+<style>
+    footer {
+    background-color: <?php echo esc_attr(get_theme_mod('footer_background_color', '#333')); ?>;
+    padding:20px;
+    color: <?php echo esc_attr(get_theme_mod('footer_text_color', '#fff')); ?>;
+    }
 
-        <p><?php echo esc_html(get_theme_mod('footer_text', '© 2024 Your Restaurant. All rights reserved.')); ?></p>
-
-        <?php if (get_theme_mod('footer_facebook_link')) : ?>
-            <p><a href="<?php echo esc_url(get_theme_mod('footer_facebook_link')); ?>" target="_blank">
-                <?php _e('Follow us on Facebook', 'restaurant-theme'); ?>
-            </a></p>
-        <?php endif; ?>
-    </footer>
-    <?php wp_footer(); ?>
+    footer p {
+        padding:0px;
+        margin:0px;
+        text-align: center;
+    }
+</style>
+<?php wp_footer(); ?>
 </body>
 </html>
