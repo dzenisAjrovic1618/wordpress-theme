@@ -1,93 +1,70 @@
-<?php 
+<?php
+
+// =============================================================================
+// 1. PODEŠAVANJE TEME
+// =============================================================================
+
+function restaurant_theme_setup() {
+    add_theme_support('title-tag');
+    add_theme_support('post-thumbnails');   // Obavezno za slike jela
+    add_theme_support('custom-logo');
+    add_theme_support('custom-header');
+
+    register_nav_menus(array(
+        'header-menu' => __('Glavni meni', 'restaurant-theme'),
+        'extra-menu'  => __('Dodatni meni', 'restaurant-theme'),
+    ));
+}
+add_action('after_setup_theme', 'restaurant_theme_setup');
 
 
+// =============================================================================
+// 2. STILOVI I SKRIPTE
+// =============================================================================
 
 function restaurant_enqueue_scripts() {
+    // Glavni stylesheet
     wp_enqueue_style('restaurant-style', get_stylesheet_uri());
+
+    // Sopstveni CSS
+    wp_enqueue_style('restaurant-main', get_template_directory_uri() . '/assets/css/main.css');
 }
 add_action('wp_enqueue_scripts', 'restaurant_enqueue_scripts');
 
 
+// =============================================================================
+// 3. GOOGLE FONTOVI (biraju se u Customizeru)
+// =============================================================================
 
-// Weitere Theme-spezifische Funktionen hier
+function restaurant_enqueue_google_fonts() {
+    $font_family = get_theme_mod('site_font_family', 'Raleway');
 
-function restaurant_theme_setup() {
-    add_theme_support('menus');
-    add_theme_support('custom-logo');
-    add_theme_support('widgets');
-}
-add_action('after_setup_theme', 'restaurant_theme_setup');
-
-//navbar
-// Menü registrieren
-function register_my_menus() {
-    register_nav_menus(
-      array(
-        'header-menu' => __( 'Header Menu' ),
-        'extra-menu' => __( 'Extra Menu' )
-       )
-     );
-   }
-   add_action( 'init', 'register_my_menus' );
-
-   
-function theme_setup() {
-    // Unterstützung für das Header-Bild aktivieren
-    add_theme_support('custom-header');
-  }
-  add_action('after_setup_theme', 'theme_setup');
-  
-
-  function mytheme_enqueue_google_fonts() {
-    $font_family = get_theme_mod('site_font_family', 'Roboto'); // Standardwert
-
-    // Map für Schriftart zu Google Fonts API URL
     $google_fonts = array(
-        'Roboto'      => 'https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap',
-        'Open Sans'   => 'https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap',
-        'Lato'        => 'https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap',
-        'Montserrat'  => 'https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap',
-        'Poppins'     => 'https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap',
-        'Raleway'     => 'https://fonts.googleapis.com/css2?family=Raleway:wght@400;700&display=swap',
-        'Nunito'      => 'https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap',
+        'Roboto'     => 'https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap',
+        'Open Sans'  => 'https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap',
+        'Lato'       => 'https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap',
+        'Montserrat' => 'https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap',
+        'Poppins'    => 'https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap',
+        'Raleway'    => 'https://fonts.googleapis.com/css2?family=Raleway:wght@400;700&display=swap',
+        'Nunito'     => 'https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap',
+        'Righteous'  => 'https://fonts.googleapis.com/css2?family=Righteous&display=swap',
     );
 
-    // Prüfen, ob die Schriftart in der Liste ist
     if (array_key_exists($font_family, $google_fonts)) {
-        wp_enqueue_style('google-font-' . strtolower($font_family), $google_fonts[$font_family], array(), null);
+        wp_enqueue_style(
+            'google-font-' . sanitize_title($font_family),
+            $google_fonts[$font_family],
+            array(),
+            null
+        );
     }
 }
-add_action('wp_enqueue_scripts', 'mytheme_enqueue_google_fonts');
+add_action('wp_enqueue_scripts', 'restaurant_enqueue_google_fonts');
 
 
-
-
-// Widget Areas registrieren
-function restaurant_register_widget_areas() {
-    // Sidebar Widget Area
-    register_sidebar(array(
-        'name'          => __('Sidebar', 'restaurant'),
-        'id'            => 'sidebar-1',
-        'before_widget' => '<div class="widget">',   // HTML vor jedem Widget
-        'after_widget'  => '</div>',                  // HTML nach jedem Widget
-        'before_title'  => '<h3 class="widget-title">', // HTML vor dem Widget-Titel
-        'after_title'   => '</h3>',                    // HTML nach dem Widget-Titel
-    ));
-
-    // Footer Widget Area
-    register_sidebar(array(
-        'name'          => __('Footer Widget Area', 'restaurant'),
-        'id'            => 'footer-1',
-        'before_widget' => '<div class="footer-widget">', // HTML vor jedem Widget
-        'after_widget'  => '</div>',                      // HTML nach jedem Widget
-        'before_title'  => '<h3 class="footer-widget-title">', // HTML vor dem Widget-Titel
-        'after_title'   => '</h3>',                        // HTML nach dem Widget-Titel
-    ));
-}
-add_action('widgets_init', 'restaurant_register_widget_areas');
-
-function mytheme_apply_custom_font() {
-    $font_family = get_theme_mod('site_font_family', 'Roboto'); // Standardwert
+// Primeni izabrani font na body
+function restaurant_apply_custom_font() {
+    $font_family = get_theme_mod('site_font_family', 'Raleway');
     ?>
     <style>
         body {
@@ -96,413 +73,508 @@ function mytheme_apply_custom_font() {
     </style>
     <?php
 }
-add_action('wp_head', 'mytheme_apply_custom_font');
+add_action('wp_head', 'restaurant_apply_custom_font');
 
+
+// =============================================================================
+// 4. WIDGET OBLASTI
+// =============================================================================
+
+function restaurant_register_widget_areas() {
+    register_sidebar(array(
+        'name'          => __('Bočna traka', 'restaurant-theme'),
+        'id'            => 'sidebar-1',
+        'before_widget' => '<div class="widget">',
+        'after_widget'  => '</div>',
+        'before_title'  => '<h3 class="widget-title">',
+        'after_title'   => '</h3>',
+    ));
+
+    register_sidebar(array(
+        'name'          => __('Podnožje - Widget oblast', 'restaurant-theme'),
+        'id'            => 'footer-1',
+        'before_widget' => '<div class="footer-widget">',
+        'after_widget'  => '</div>',
+        'before_title'  => '<h3 class="footer-widget-title">',
+        'after_title'   => '</h3>',
+    ));
+}
+add_action('widgets_init', 'restaurant_register_widget_areas');
+
+
+// =============================================================================
+// 5. CUSTOMIZER – ZAGLAVLJE, PODNOŽJE, TIPOGRAFIJA, HERO
+// =============================================================================
 
 function restaurant_customize_register($wp_customize) {
-        // Abschnitt hinzufügen
-        $wp_customize->add_section('typography_settings', array(
-            'title'    => __('Typography Settings', 'mytheme'),
-            'priority' => 30,
-        ));
-    
-        // Einstellung für die Schriftart
-        $wp_customize->add_setting('site_font_family', array(
-            'default'           => 'Raleway', // Standard-Schriftart
-            'sanitize_callback' => 'sanitize_text_field',
-        ));
-    
-        // Kontrollfeld für die Auswahl
-        $wp_customize->add_control('site_font_family_control', array(
-            'label'    => __('Font Family', 'mytheme'),
-            'section'  => 'typography_settings',
-            'settings' => 'site_font_family',
-            'type'     => 'select',
-            'choices'  => array(
-                'Roboto'      => 'Roboto',
-                'Open Sans'   => 'Open Sans',
-                'Lato'        => 'Lato',
-                'Montserrat'  => 'Montserrat',
-                'Poppins'     => 'Poppins',
-                'Raleway'     => 'Raleway',
-                'Nunito'      => 'Nunito',
-            ),
-        ));
 
-    // Panel for Header and Footer
+    // -------------------------------------------------------------------------
+    // PANEL: Zaglavlje i podnožje
+    // -------------------------------------------------------------------------
     $wp_customize->add_panel('header_and_footer', array(
-        'title' => __('Header and Footer', 'restaurant-theme'),
-        'description' => __('Customize your Header and Footer.', 'restaurant-theme'),
-        'priority' => 10
+        'title'       => __('Zaglavlje i podnožje', 'restaurant-theme'),
+        'description' => __('Prilagodite zaglavlje i podnožje sajta.', 'restaurant-theme'),
+        'priority'    => 10,
     ));
 
-    // Header Section
+    // --- Sekcija zaglavlja ---
     $wp_customize->add_section('header_section', array(
-        'title' => __('Header Settings', 'restaurant-theme'),
-        'panel' => 'header_and_footer',
-        'priority' => 30
+        'title'    => __('Podešavanja zaglavlja', 'restaurant-theme'),
+        'panel'    => 'header_and_footer',
+        'priority' => 30,
     ));
 
-    // Header Text Color Setting and Control
+    // Boja teksta u zaglavlju
     $wp_customize->add_setting('header_text_color', array(
-        'default' => '#000000',
+        'default'           => '#000000',
         'sanitize_callback' => 'sanitize_hex_color',
-        'transport' => 'refresh'
+        'transport'         => 'refresh',
     ));
     $wp_customize->add_control(new WP_Customize_Color_Control($wp_customize, 'header_text_color_control', array(
-        'label' => __('Header Text Color', 'restaurant-theme'),
-        'section' => 'header_section',
-        'settings' => 'header_text_color'
+        'label'    => __('Boja teksta zaglavlja', 'restaurant-theme'),
+        'section'  => 'header_section',
+        'settings' => 'header_text_color',
     )));
 
-    // Setting for Header Background Color
+    // Boja pozadine zaglavlja
     $wp_customize->add_setting('header_background_color', array(
-        'default' => '#264653',  // Default color
-        'sanitize_callback' => 'sanitize_hex_color',  // Ensure valid color
-        'transport' => 'refresh',  // Ensure changes are applied immediately
+        'default'           => '#264653',
+        'sanitize_callback' => 'sanitize_hex_color',
+        'transport'         => 'refresh',
     ));
     $wp_customize->add_control(new WP_Customize_Color_Control($wp_customize, 'header_background_color_control', array(
-        'label' => __('Header Background Color', 'restaurant-theme'),
-        'section' => 'header_section',
+        'label'    => __('Boja pozadine zaglavlja', 'restaurant-theme'),
+        'section'  => 'header_section',
         'settings' => 'header_background_color',
     )));
-    $wp_customize->add_control(new WP_Customize_Image_Control($wp_customize, 'background_image', array(
-        'label' => __('Background Image', 'restaurant-theme'),
-        'section' => 'header_section',
-        'settings' => 'background_image_setting'
-    )));
 
-    // Header Text Setting and Control
-    $wp_customize->add_setting('header_text', array(
-        'default' => __('Welcome to Our Restaurant', 'restaurant-theme'),
-        'sanitize_callback' => 'sanitize_text_field'
-    ));
-    $wp_customize->add_control('header_text_control', array(
-        'label' => __('Header Title Text', 'restaurant-theme'),
-        'section' => 'header_section',
-        'settings' => 'header_text',
-        'type' => 'text'
-    ));
-
-    // Header Logo Setting and Control
+    // Logo zaglavlja
     $wp_customize->add_setting('header_logo', array(
-        'default' => '',
-        'transport' => 'refresh',
+        'default'           => '',
         'sanitize_callback' => 'esc_url_raw',
+        'transport'         => 'refresh',
     ));
     $wp_customize->add_control(new WP_Customize_Image_Control($wp_customize, 'header_logo_control', array(
-        'label' => __('Upload a logo', 'restaurant'),
-        'section' => 'header_section',
+        'label'    => __('Otpremite logo', 'restaurant-theme'),
+        'section'  => 'header_section',
         'settings' => 'header_logo',
     )));
 
-    // Header Logo Width Setting and Control
+    // Širina loga
     $wp_customize->add_setting('header_logo_width', array(
-        'default' => 200,
-        'transport' => 'refresh',
+        'default'           => 200,
         'sanitize_callback' => 'absint',
+        'transport'         => 'refresh',
     ));
     $wp_customize->add_control('header_logo_width_control', array(
-        'label' => __('Logo Width (px)', 'restaurant'),
-        'section' => 'header_section',
+        'label'    => __('Širina loga (px)', 'restaurant-theme'),
+        'section'  => 'header_section',
         'settings' => 'header_logo_width',
-        'type' => 'number',
+        'type'     => 'number',
     ));
 
-    // Footer Section
+    // Veličina teksta zaglavlja
+    $wp_customize->add_setting('header_text_size', array(
+        'default'           => 32,
+        'sanitize_callback' => 'absint',
+        'transport'         => 'refresh',
+    ));
+    $wp_customize->add_control('header_text_size_control', array(
+        'label'    => __('Veličina teksta zaglavlja (px)', 'restaurant-theme'),
+        'section'  => 'header_section',
+        'settings' => 'header_text_size',
+        'type'     => 'number',
+    ));
+
+    // --- Sekcija podnožja ---
     $wp_customize->add_section('footer_section', array(
-        'title' => __('Footer Settings', 'restaurant-theme'),
-        'panel' => 'header_and_footer',
-        'priority' => 40
+        'title'    => __('Podešavanja podnožja', 'restaurant-theme'),
+        'panel'    => 'header_and_footer',
+        'priority' => 40,
     ));
 
-    // Footer Text Setting and Control
+    // Tekst podnožja
     $wp_customize->add_setting('footer_text', array(
-        'default' => __('© 2024 Your Restaurant. All rights reserved.', 'restaurant-theme'),
-        'sanitize_callback' => 'sanitize_text_field'
+        'default'           => __('© 2025 Vaš restoran. Sva prava zadržana.', 'restaurant-theme'),
+        'sanitize_callback' => 'sanitize_text_field',
     ));
-    // $wp_customize->add_control('footer_text_control', array(
-    //     'label' => __('Footer Text', 'restaurant-theme'),
-    //     'section' => 'footer_section',
-    //     'settings' => 'footer_text',
-    //     'type' => 'text'
-    // ));
-    // $social_medias = [
-    //     'facebook' => 'Facebook',
-    //     'instagram' => 'Instagram',
-    //     'x' => 'X',
-    //     'linkedin' => 'LinkedIn'
-    // ];
+    $wp_customize->add_control('footer_text_control', array(
+        'label'    => __('Tekst podnožja', 'restaurant-theme'),
+        'section'  => 'footer_section',
+        'settings' => 'footer_text',
+        'type'     => 'text',
+    ));
 
-    // foreach ($social_medias as $key => $label) {
-    //     $wp_customize->add_setting("footer_$key", array(
-    //         'default' => '',
-    //         'sanitize_callback' => 'esc_url_raw',
-    //     ));
-    //     $wp_customize->add_control("footer_$key", array(
-    //         'label' => __("{$label} URL", 'restaurant-theme'),
-    //         'section' => 'footer_section',
-    //         'type' => 'url',
-    //     ));
-    // }
-
-
-    // Footer Logo Upload Setting and Control
+    // Logo podnožja
     $wp_customize->add_setting('footer_logo', array(
-        'sanitize_callback' => 'esc_url_raw'
+        'sanitize_callback' => 'esc_url_raw',
     ));
     $wp_customize->add_control(new WP_Customize_Image_Control($wp_customize, 'footer_logo_control', array(
-        'label' => __('Upload Footer Logo', 'restaurant-theme'),
-        'section' => 'footer_section',
-        'settings' => 'footer_logo'
+        'label'    => __('Otpremite logo podnožja', 'restaurant-theme'),
+        'section'  => 'footer_section',
+        'settings' => 'footer_logo',
     )));
 
-    // Setting for Footer Background Color
+    // Boja pozadine podnožja
     $wp_customize->add_setting('footer_background_color', array(
-        'default' => '#333333',  // Default color
-        'sanitize_callback' => 'sanitize_hex_color',  // Ensure valid color
-        'transport' => 'refresh',  // Ensure changes are applied immediately
+        'default'           => '#333333',
+        'sanitize_callback' => 'sanitize_hex_color',
+        'transport'         => 'refresh',
     ));
     $wp_customize->add_control(new WP_Customize_Color_Control($wp_customize, 'footer_background_color_control', array(
-        'label' => __('Footer Background Color', 'restaurant-theme'),
-        'section' => 'footer_section',
+        'label'    => __('Boja pozadine podnožja', 'restaurant-theme'),
+        'section'  => 'footer_section',
         'settings' => 'footer_background_color',
     )));
 
+    // Boja teksta podnožja
     $wp_customize->add_setting('footer_text_color', array(
-        'default' => '#ffffff', // Standardfarbe
+        'default'           => '#ffffff',
         'sanitize_callback' => 'sanitize_hex_color',
-        'transport' => 'refresh',
+        'transport'         => 'refresh',
     ));
-    $wp_customize->add_control(new WP_Customize_Color_Control($wp_customize, 'footer_text_color',array(
-        'label' => __('Footer Text Color', 'restaurant-theme'),
-        'section' => 'footer_section',
+    $wp_customize->add_control(new WP_Customize_Color_Control($wp_customize, 'footer_text_color_control', array(
+        'label'    => __('Boja teksta podnožja', 'restaurant-theme'),
+        'section'  => 'footer_section',
         'settings' => 'footer_text_color',
     )));
 
-    // Setting for Footer Background Image
+    // Slika pozadine podnožja
     $wp_customize->add_setting('footer_background_image', array(
-        'default' => '',  // No default image
-        'sanitize_callback' => 'esc_url_raw',  // Ensure valid URL
-        'transport' => 'refresh',
+        'default'           => '',
+        'sanitize_callback' => 'esc_url_raw',
+        'transport'         => 'refresh',
     ));
     $wp_customize->add_control(new WP_Customize_Image_Control($wp_customize, 'footer_background_image_control', array(
-        'label' => __('Footer Background Image', 'restaurant-theme'),
-        'section' => 'footer_section',
+        'label'    => __('Slika pozadine podnožja', 'restaurant-theme'),
+        'section'  => 'footer_section',
         'settings' => 'footer_background_image',
     )));
 
-        // Panel für Header- und Footer- Optionen
-        $wp_customize->add_panel('header_and_footer', array(
-            'title' => __('Header and Footer', 'restaurant'),
-            'description' => __('Customize various settings for the theme.', 'restaurant'),
-            'priority' => 10,
-        ));
-    
-        // Header Section für Text-Einstellungen
-        $wp_customize->add_section('header_section', array(
-            'title' => __('Header Settings', 'restaurant'),
-            'panel' => 'header_and_footer',
-            'priority' => 30,
-        ));
-    
-        // Header Text
-        $wp_customize->add_setting('header_text', array(
-            'default' => __('Welcome to Our Restaurant', 'restaurant'),
-            'sanitize_callback' => 'sanitize_text_field',
-            'transport' => 'refresh',
-        ));
-    
-        $wp_customize->add_control('header_text_control', array(
-            'label' => __('Header Title Text', 'restaurant'),
-            'section' => 'header_section',
-            'settings' => 'header_text',
-            'type' => 'text',
-        ));
-    
-        // Schriftfarbe für Header-Text
-        $wp_customize->add_setting('header_text_color', array(
-            'default' => '#000000', // Standardfarbe
-            'sanitize_callback' => 'sanitize_hex_color',
-            'transport' => 'refresh',
-        ));
-    
-        $wp_customize->add_control(new WP_Customize_Color_Control($wp_customize, 'header_text_color_control', array(
-            'label' => __('Header Text Color', 'restaurant'),
-            'section' => 'header_section',
-            'settings' => 'header_text_color',
-        )));
-    
-        // Schriftgröße für Header-Text
-        $wp_customize->add_setting('header_text_size', array(
-            'default' => 32, // Standardgröße in Pixel
-            'sanitize_callback' => 'absint',
-            'transport' => 'refresh',
-        ));
-    
-        $wp_customize->add_control('header_text_size_control', array(
-            'label' => __('Header Text Size (px)', 'restaurant'),
-            'section' => 'header_section',
-            'settings' => 'header_text_size',
-            'type' => 'number',
-        ));
-    
-        // Text-Ausrichtung für Header-Text
-        $wp_customize->add_setting('header_text_align', array(
-            'default' => 'center', // Standardausrichtung
-            'sanitize_callback' => 'sanitize_text_field',
-            'transport' => 'refresh',
-        ));
-    
-        $wp_customize->add_control('header_text_align_control', array(
-            'label' => __('Header Text Alignment', 'restaurant'),
-            'section' => 'header_section',
-            'settings' => 'header_text_align',
-            'type' => 'select',
-            'choices' => array(
-                'left' => __('Left', 'restaurant'),
-                'center' => __('Center', 'restaurant'),
-                'right' => __('Right', 'restaurant'),
-                ),
-            ));
-        }
-    add_action('customize_register', 'restaurant_customize_register');
-    
-    function hero_customize_register($wp_customize) {
-        // Hero Sektion hinzufügen
-        $wp_customize->add_section('hero_section', array(
-            'title'       => __('Hero Section', 'restaurant-theme'),
-            'priority'    => 30,
-            'description' => __('Customize the Hero Section settings.', 'restaurant-theme'),
-        ));
-    
-        // Hintergrundbild
-        $wp_customize->add_setting('hero_background_image', array(
-            'default'           => '',
-            'sanitize_callback' => 'esc_url_raw',
-        ));
-        $wp_customize->add_control(new WP_Customize_Image_Control($wp_customize, 'hero_background_image_control', array(
-            'label'    => __('Hero Background Image', 'restaurant-theme'),
-            'section'  => 'hero_section',
-            'settings' => 'hero_background_image',
-        )));
-    
-        // Hintergrundfarbe
-        $wp_customize->add_setting('hero_background_color', array(
-            'default'   => '#000000',
-            'transport' => 'refresh',
-        ));
-        $wp_customize->add_control(new WP_Customize_Color_Control($wp_customize, 'hero_background_color_control', array(
-            'label'    => __('Background Color', 'restaurant-theme'),
-            'section'  => 'hero_section',
-            'settings' => 'hero_background_color',
-        )));
-    
-        // Titel
-        $wp_customize->add_setting('hero_title', array(
-            'default'   => 'Welcome!',
-            'transport' => 'refresh',
-        ));
-        $wp_customize->add_control('hero_title_control', array(
-            'label'    => __('Hero Title', 'restaurant-theme'),
-            'section'  => 'hero_section',
-            'settings' => 'hero_title',
-        ));
-    
-        // Untertitel
-        $wp_customize->add_setting('hero_subtitle', array(
-            'default'   => 'Enjoy our meals!',
-            'transport' => 'refresh',
-        ));
-        $wp_customize->add_control('hero_subtitle_control', array(
-            'label'    => __('Hero Subtitle', 'restaurant-theme'),
-            'section'  => 'hero_section',
-            'settings' => 'hero_subtitle',
-        ));
-    
-         // Call-to-Action Button Text
-         $wp_customize->add_setting('hero_cta_button_text', array(
-            'default'   => 'Order now!',
-            'transport' => 'refresh',
-        ));
-        $wp_customize->add_control('hero_cta_button_text_control', array(
-            'label'    => __('CTA Button Text', 'restaurant-theme'),
-            'section'  => 'hero_section',
-            'settings' => 'hero_cta_button_text',
-        ));
+    // -------------------------------------------------------------------------
+    // SEKCIJA: Tipografija
+    // -------------------------------------------------------------------------
+    $wp_customize->add_section('typography_settings', array(
+        'title'    => __('Podešavanja tipografije', 'restaurant-theme'),
+        'priority' => 30,
+    ));
 
-        // Call-to-Action Button Link
-        $wp_customize->add_setting('hero_cta_button_link', array(
-            'default'   => '/menu',
-            'transport' => 'refresh',
-        ));
-        $wp_customize->add_control('hero_cta_button_link_control', array(
-            'label'    => __('CTA Button Link', 'restaurant-theme'),
-            'section'  => 'hero_section',
-            'settings' => 'hero_cta_button_link',
-        ));
-  }
+    $wp_customize->add_setting('site_font_family', array(
+        'default'           => 'Raleway',
+        'sanitize_callback' => 'sanitize_text_field',
+    ));
+    $wp_customize->add_control('site_font_family_control', array(
+        'label'    => __('Porodica fontova', 'restaurant-theme'),
+        'section'  => 'typography_settings',
+        'settings' => 'site_font_family',
+        'type'     => 'select',
+        'choices'  => array(
+            'Roboto'     => 'Roboto',
+            'Open Sans'  => 'Open Sans',
+            'Lato'       => 'Lato',
+            'Montserrat' => 'Montserrat',
+            'Poppins'    => 'Poppins',
+            'Raleway'    => 'Raleway',
+            'Nunito'     => 'Nunito',
+            'Righteous'  => 'Righteous',
+        ),
+    ));
 
-add_action('customize_register', 'hero_customize_register');
+    // -------------------------------------------------------------------------
+    // SEKCIJA: Hero
+    // -------------------------------------------------------------------------
+    $wp_customize->add_section('hero_section', array(
+        'title'       => __('Hero sekcija', 'restaurant-theme'),
+        'priority'    => 20,
+        'description' => __('Prilagodite Hero sekciju na početnoj stranici.', 'restaurant-theme'),
+    ));
 
-// Custom Post Type: Meni
+    // Slika pozadine Hero sekcije
+    $wp_customize->add_setting('hero_background_image', array(
+        'default'           => '',
+        'sanitize_callback' => 'esc_url_raw',
+    ));
+    $wp_customize->add_control(new WP_Customize_Image_Control($wp_customize, 'hero_background_image_control', array(
+        'label'    => __('Slika pozadine Hero sekcije', 'restaurant-theme'),
+        'section'  => 'hero_section',
+        'settings' => 'hero_background_image',
+    )));
+
+    // Boja pozadine Hero sekcije
+    $wp_customize->add_setting('hero_background_color', array(
+        'default'           => '#000000',
+        'sanitize_callback' => 'sanitize_hex_color',
+        'transport'         => 'refresh',
+    ));
+    $wp_customize->add_control(new WP_Customize_Color_Control($wp_customize, 'hero_background_color_control', array(
+        'label'    => __('Boja pozadine', 'restaurant-theme'),
+        'section'  => 'hero_section',
+        'settings' => 'hero_background_color',
+    )));
+
+    // Naslov Hero sekcije
+    $wp_customize->add_setting('hero_title', array(
+        'default'           => 'Dobrodošli!',
+        'sanitize_callback' => 'sanitize_text_field',
+        'transport'         => 'refresh',
+    ));
+    $wp_customize->add_control('hero_title_control', array(
+        'label'    => __('Naslov Hero sekcije', 'restaurant-theme'),
+        'section'  => 'hero_section',
+        'settings' => 'hero_title',
+    ));
+
+    // Podnaslov Hero sekcije
+    $wp_customize->add_setting('hero_subtitle', array(
+        'default'           => 'Uživajte u našim jelima!',
+        'sanitize_callback' => 'sanitize_text_field',
+        'transport'         => 'refresh',
+    ));
+    $wp_customize->add_control('hero_subtitle_control', array(
+        'label'    => __('Podnaslov Hero sekcije', 'restaurant-theme'),
+        'section'  => 'hero_section',
+        'settings' => 'hero_subtitle',
+    ));
+
+    // Tekst dugmeta (CTA)
+    $wp_customize->add_setting('hero_cta_button_text', array(
+        'default'           => 'Naručite odmah!',
+        'sanitize_callback' => 'sanitize_text_field',
+        'transport'         => 'refresh',
+    ));
+    $wp_customize->add_control('hero_cta_button_text_control', array(
+        'label'    => __('Tekst CTA dugmeta', 'restaurant-theme'),
+        'section'  => 'hero_section',
+        'settings' => 'hero_cta_button_text',
+    ));
+
+    // Link dugmeta (CTA)
+    $wp_customize->add_setting('hero_cta_button_link', array(
+        'default'           => '/meni',
+        'sanitize_callback' => 'esc_url_raw',
+        'transport'         => 'refresh',
+    ));
+    $wp_customize->add_control('hero_cta_button_link_control', array(
+        'label'    => __('Link CTA dugmeta', 'restaurant-theme'),
+        'section'  => 'hero_section',
+        'settings' => 'hero_cta_button_link',
+    ));
+}
+add_action('customize_register', 'restaurant_customize_register');
+
+
+// =============================================================================
+// 6. CUSTOM POST TYPE – MENI
+// =============================================================================
+
 function kreiraj_custom_post_type_meni() {
     $labels = array(
-        'name'                  => 'Meni',
-        'singular_name'         => 'Stavka menija',
-        'menu_name'             => 'Meni',
-        'name_admin_bar'        => 'Meni',
-        'add_new'               => 'Dodaj novu',
-        'add_new_item'          => 'Dodaj novu stavku menija',
-        'new_item'              => 'Nova stavka',
-        'edit_item'             => 'Uredi stavku',
-        'view_item'             => 'Pogledaj stavku',
-        'all_items'             => 'Sve stavke',
-        'search_items'          => 'Pretraži stavke',
-        'parent_item_colon'     => 'Roditeljska stavka:',
-        'not_found'             => 'Nije pronađeno',
-        'not_found_in_trash'    => 'Nije pronađeno u otpadu',
+        'name'               => __('Meni', 'restaurant-theme'),
+        'singular_name'      => __('Stavka menija', 'restaurant-theme'),
+        'menu_name'          => __('Meni', 'restaurant-theme'),
+        'add_new'            => __('Dodaj novo jelo', 'restaurant-theme'),
+        'add_new_item'       => __('Dodaj novu stavku menija', 'restaurant-theme'),
+        'edit_item'          => __('Uredi stavku', 'restaurant-theme'),
+        'view_item'          => __('Pogledaj stavku', 'restaurant-theme'),
+        'all_items'          => __('Sve stavke', 'restaurant-theme'),
+        'search_items'       => __('Pretraži stavke', 'restaurant-theme'),
+        'not_found'          => __('Nije pronađeno nijedno jelo', 'restaurant-theme'),
+        'not_found_in_trash' => __('Nema jela u korpi', 'restaurant-theme'),
     );
 
     $args = array(
-        'labels'                => $labels,
-        'public'                => true,
-        'has_archive'           => true,
-        'rewrite'               => array('slug' => 'meni'),
-        'supports'              => array('title', 'editor', 'thumbnail'),
-        'menu_icon'             => 'dashicons-coffee', // Ikona za meni
+        'labels'      => $labels,
+        'public'      => true,
+        'has_archive' => true,
+        'rewrite'     => array('slug' => 'meni'),
+        'supports'    => array('title', 'editor', 'thumbnail', 'excerpt'),
+        'menu_icon'   => 'dashicons-coffee',
     );
 
     register_post_type('meni', $args);
 }
 add_action('init', 'kreiraj_custom_post_type_meni');
-    
-    function create_custom_taxonomy_dish_categories() {
-        $labels = array(
-            'name'              => 'Dish Categories',
-            'singular_name'     => 'Dish Category',
-            'search_items'      => 'Search Categories',
-            'all_items'         => 'All Categories',
-            'parent_item'       => 'Parent Category',
-            'parent_item_colon' => 'Parent Category:',
-            'edit_item'         => 'Edit Category',
-            'update_item'       => 'Update Category',
-            'add_new_item'      => 'Add New Category',
-            'new_item_name'     => 'New Category Name',
-            'menu_name'         => 'Categories',
-        );
-    
-        $args = array(
-            'labels'            => $labels,
-            'hierarchical'      => true, // True = hierarchical (like Categories); False = flat (like Tags)
-            'public'            => true,
-            'show_ui'           => true,
-            'show_admin_column' => true,
-            'query_var'         => true,
-            'rewrite'           => array('slug' => 'dish-category'),
-        );
-    
-        register_taxonomy('dish_category', array('dishes'), $args);
+
+
+// =============================================================================
+// 7. META BOX – CENA jela
+// =============================================================================
+
+function meni_add_meta_box() {
+    add_meta_box(
+        'meni_cena',
+        __('Cena', 'restaurant-theme'),
+        'meni_meta_box_callback',
+        'meni',
+        'side'  // pojavljuje se u desnoj bočnoj traci u adminu
+    );
+}
+add_action('add_meta_boxes', 'meni_add_meta_box');
+
+function meni_meta_box_callback($post) {
+    // Sigurnosni token
+    wp_nonce_field('meni_save_cena', 'meni_cena_nonce');
+
+    $cena = get_post_meta($post->ID, '_meni_cena', true);
+    echo '<label for="meni_cena">' . __('Cena (RSD):', 'restaurant-theme') . '</label>';
+    echo '<input type="text" id="meni_cena" name="meni_cena" value="' . esc_attr($cena) . '" style="width:100%; margin-top: 5px;">';
+}
+
+function meni_save_meta($post_id) {
+    // Provere bezbednosti
+    if (!isset($_POST['meni_cena_nonce'])) return;
+    if (!wp_verify_nonce($_POST['meni_cena_nonce'], 'meni_save_cena')) return;
+    if (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE) return;
+
+    if (isset($_POST['meni_cena'])) {
+        update_post_meta($post_id, '_meni_cena', sanitize_text_field($_POST['meni_cena']));
     }
-    add_action('init', 'create_custom_taxonomy_dish_categories');
-    ?>
+}
+add_action('save_post', 'meni_save_meta');
+
+
+// =============================================================================
+// 8. CUSTOM POST TYPE – RECENZIJE
+// =============================================================================
+
+function restaurant_custom_post_type_review() {
+    $labels = array(
+        'name'               => __('Recenzije', 'restaurant-theme'),
+        'singular_name'      => __('Recenzija', 'restaurant-theme'),
+        'menu_name'          => __('Recenzije', 'restaurant-theme'),
+        'add_new'            => __('Dodaj recenziju', 'restaurant-theme'),
+        'add_new_item'       => __('Dodaj novu recenziju', 'restaurant-theme'),
+        'edit_item'          => __('Uredi recenziju', 'restaurant-theme'),
+        'all_items'          => __('Sve recenzije', 'restaurant-theme'),
+        'not_found'          => __('Nije pronađena nijedna recenzija', 'restaurant-theme'),
+    );
+
+    $args = array(
+        'labels'      => $labels,
+        'public'      => true,
+        'supports'    => array('title', 'editor'),
+        'menu_icon'   => 'dashicons-star-filled',
+        'has_archive' => false,
+    );
+
+    register_post_type('review', $args);
+}
+add_action('init', 'restaurant_custom_post_type_review');
+
+
+// =============================================================================
+// 9. META BOX – ZVEZDE za recenzije
+// =============================================================================
+
+function review_add_meta_box() {
+    add_meta_box(
+        'review_sterne',
+        __('Ocena (zvezde)', 'restaurant-theme'),
+        'review_meta_box_callback',
+        'review',
+        'side'
+    );
+}
+add_action('add_meta_boxes', 'review_add_meta_box');
+
+function review_meta_box_callback($post) {
+    wp_nonce_field('review_save_sterne', 'review_sterne_nonce');
+
+    $sterne = get_post_meta($post->ID, '_review_sterne', true);
+    echo '<label for="review_sterne">' . __('Broj zvezda (1–5):', 'restaurant-theme') . '</label>';
+    echo '<select id="review_sterne" name="review_sterne" style="width:100%; margin-top:5px;">';
+    for ($i = 1; $i <= 5; $i++) {
+        $selected = selected($sterne, $i, false);
+        echo '<option value="' . $i . '"' . $selected . '>' . $i . ' ★</option>';
+    }
+    echo '</select>';
+}
+
+function review_save_meta($post_id) {
+    if (!isset($_POST['review_sterne_nonce'])) return;
+    if (!wp_verify_nonce($_POST['review_sterne_nonce'], 'review_save_sterne')) return;
+    if (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE) return;
+
+    if (isset($_POST['review_sterne'])) {
+        update_post_meta($post_id, '_review_sterne', absint($_POST['review_sterne']));
+    }
+}
+add_action('save_post', 'review_save_meta');
+
+
+// taksonomije
+
+function restaurant_register_taxonomies() {
+    register_taxonomy('vrsta_jela', 'meni', array(
+        'label'        => __('Vrsta jela', 'restaurant-theme'),
+        'hierarchical' => true,
+        'rewrite'      => array('slug' => 'vrsta-jela'),
+    ));
+
+    register_taxonomy('dijetetske_opcije', 'meni', array(
+        'label'        => __('Dijetetske opcije', 'restaurant-theme'),
+        'hierarchical' => false,
+        'rewrite'      => array('slug' => 'dijeta'),
+    ));
+
+    register_taxonomy('popularnost', 'meni', array(
+        'label'        => __('Popularnost', 'restaurant-theme'),
+        'hierarchical' => false,
+        'rewrite'      => array('slug' => 'popularnost'),
+    ));
+}
+add_action('init', 'restaurant_register_taxonomies');
+
+
+// meta box za dostupnost i alergene
+
+function meni_add_extra_meta_boxes() {
+    add_meta_box(
+        'meni_dostupnost',
+        __('Dostupnost', 'restaurant-theme'),
+        'meni_dostupnost_callback',
+        'meni',
+        'side'
+    );
+    add_meta_box(
+        'meni_alergeni',
+        __('Alergeni', 'restaurant-theme'),
+        'meni_alergeni_callback',
+        'meni',
+        'normal'
+    );
+}
+add_action('add_meta_boxes', 'meni_add_extra_meta_boxes');
+
+function meni_dostupnost_callback($post) {
+    wp_nonce_field('meni_save_extra', 'meni_extra_nonce');
+    $dostupnost = get_post_meta($post->ID, '_meni_dostupnost', true);
+    echo '<select name="meni_dostupnost" style="width:100%">';
+    echo '<option value="dostupno"'   . selected($dostupnost, 'dostupno', false)   . '>Dostupno</option>';
+    echo '<option value="sezonsko"'   . selected($dostupnost, 'sezonsko', false)   . '>Sezonsko</option>';
+    echo '<option value="nedostupno"' . selected($dostupnost, 'nedostupno', false) . '>Nedostupno</option>';
+    echo '</select>';
+}
+
+function meni_alergeni_callback($post) {
+    $alergeni = get_post_meta($post->ID, '_meni_alergeni', true);
+    $value = is_array($alergeni) ? implode(', ', $alergeni) : $alergeni;
+    echo '<input type="text" name="meni_alergeni" value="' . esc_attr($value) . '" style="width:100%" placeholder="npr. gluten, laktoza">';
+}
+
+function meni_save_extra_meta($post_id) {
+    if (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE) return;
+    if (!isset($_POST['meni_extra_nonce'])) return;
+    if (!wp_verify_nonce($_POST['meni_extra_nonce'], 'meni_save_extra')) return;
+
+    if (isset($_POST['meni_dostupnost'])) {
+        update_post_meta($post_id, '_meni_dostupnost',
+            sanitize_text_field($_POST['meni_dostupnost']));
+    }
+    if (isset($_POST['meni_alergeni'])) {
+        $alergeni = array_map('sanitize_text_field',
+            explode(',', $_POST['meni_alergeni']));
+        update_post_meta($post_id, '_meni_alergeni', $alergeni);
+    }
+}
+add_action('save_post', 'meni_save_extra_meta');

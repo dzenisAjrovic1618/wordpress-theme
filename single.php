@@ -1,5 +1,7 @@
 <?php get_header(); ?>
 
+<?php the_title(); ?>
+
 <main id="main-content">
     <?php
     if (have_posts()) :
@@ -16,11 +18,6 @@
                 <div class="entry-content">
                     <?php the_content(); ?>
                 </div>
-
-                <footer class="entry-footer">
-                    <span>Categories: <?php the_category(', '); ?></span>
-                    <span>Tags: <?php the_tags('', ', ', ''); ?></span>
-                </footer>
             </article>
 
             <?php
@@ -36,6 +33,11 @@
     endif;
     ?>
 </main>
+<style>
+    #main-naviation{
+        margin-bottom:50px;
+    }
+</style>
 
 <?php get_sidebar(); ?>
 <?php get_footer(); ?>
