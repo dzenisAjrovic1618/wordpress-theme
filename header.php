@@ -11,6 +11,8 @@
     <?php 
     $header_background_color = get_theme_mod('header_background_color', '#264653'); 
     $font_family = get_theme_mod('header_font_family', 'Arial, sans-serif');
+    $header_text_color = get_theme_mod('header_text_color', '#ffffff');
+    $header_logo_width = get_theme_mod('header_logo_width', 200);
     ?>
 
     <header class="site-header">
@@ -28,10 +30,9 @@
         </div>
     </header>
 <style>
-:root{
-
-}
 .main-navigation {
-    background-color: <?php echo esc_attr(get_theme_mod('header_background_color', '#333333')); ?>;
+}
+.site-header a {
+    font-family: <?php echo esc_attr($font_family);?>;
 }
 </style>

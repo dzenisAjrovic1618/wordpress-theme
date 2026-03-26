@@ -1,5 +1,5 @@
 /*
-Theme Name: Restaurant Booking Theme
+Theme Name: Restaurant Theme
 Theme URI: http://example.com/restaurant-theme
 Author: Dženis Ajrović
 Author URI: localhost/wordpress
@@ -12,30 +12,11 @@ Text Domain: restaurant-theme
 */
 
 /* =============================================================================
-   GOOGLE FONTS – in functions.php already loaded, here just as reference
-   Raleway (default), Playfair Display for headings
-============================================================================= */
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Raleway:wght@300;400;600&display=swap');
-
-/* =============================================================================
-   CSS VARIABLES – Warme, rustikale Farbpalette
+   NOTE: CSS Variables (colors) are injected dynamically via PHP
+   See functions.php → restaurant_output_color_theme()
+   Font variables are defined here as they don't change dynamically
 ============================================================================= */
 :root {
-    --color-bg:          #FAF6F1;       /* warmes Cremeweiß */
-    --color-bg-dark:     #1C1008;       /* tiefes Espresso-Schwarz */
-    --color-primary:     #6B4226;       /* Schokoladenbraun */
-    --color-primary-light: #A0632A;     /* helles Braun */
-    --color-accent:      #C8873A;       /* warmes Amber/Gold */
-    --color-accent-light:#E8B87A;       /* helles Gold */
-    --color-text:        #2C1A0E;       /* dunkles Braun für Text */
-    --color-text-light:  #7A5C45;       /* helles Braun für Untertexte */
-    --color-border:      #D9C4A8;       /* warmer Beige-Border */
-    --color-white:       #FFFFFF;
-    --color-section-bg:  #F5EDE0;       /* warmer Abschnittshintergrund */
-
-    --font-heading: 'Playfair Display', Georgia, serif;
-    --font-body:    'Raleway', sans-serif;
-
     --radius-sm:    6px;
     --radius-md:    12px;
     --radius-lg:    20px;
@@ -82,7 +63,6 @@ body {
     margin: 0;
     background-color: var(--color-bg);
     color: var(--color-text);
-    font-family: var(--font-body);
     font-weight: 400;
     line-height: 1.7;
     -webkit-font-smoothing: antialiased;
@@ -96,13 +76,8 @@ h1, h2, h3, h4 {
 }
 
 a {
-    color: var(--color-primary);
     text-decoration: none;
     transition: color 0.2s ease;
-}
-
-a:hover {
-    color: var(--color-accent);
 }
 
 img {
@@ -133,6 +108,7 @@ img {
     opacity: 0.96;
     transition: opacity 0.3s ease, box-shadow 0.3s ease;
     border: 1px solid rgba(255,255,255,0.08);
+    background-color: var(--color-primary);
 }
 
 .main-navigation:hover {
@@ -140,12 +116,10 @@ img {
     box-shadow: 0px 0px 50px 16px rgba(0,0,0,0.65);
 }
 
-/* Logo */
 .main-navigation a img {
     border-radius: var(--radius-sm);
 }
 
-/* Nav Menu */
 .main-navigation .menu {
     list-style: none;
     margin: 0;
@@ -156,10 +130,9 @@ img {
 }
 
 .main-navigation .menu li a {
-    color: var(--color-white);
+    /* color & font-size come from PHP (restaurant_output_color_theme) */
     text-decoration: none;
     font-family: var(--font-body);
-    font-size: 1rem;
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -179,7 +152,7 @@ img {
 ============================================================================= */
 .hero {
     position: relative;
-    height: 80vh;
+    height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -188,10 +161,10 @@ img {
     box-shadow: var(--shadow-lg);
     z-index: auto;
     margin: 0 auto;
-    width: 90%;
+    width: 99vw;
     margin-bottom: 60px;
-    margin-top: -140px;
-    border-radius: var(--radius-lg);
+    margin-top: -180px;
+    /* border-radius: var(--radius-lg); */
 }
 
 .hero-bg {
@@ -200,7 +173,7 @@ img {
     background-size: cover;
     background-position: center;
     z-index: 0;
-    filter: brightness(45%);
+    /* filter: brightness() comes from PHP (hero_overlay_opacity) */
     transform: scale(1.03);
     transition: transform 8s ease;
 }
@@ -223,7 +196,7 @@ img {
     font-weight: 700;
     margin-bottom: 1rem;
     text-transform: uppercase;
-    color: var(--color-white);
+    color: var(--color-accent-light);
     letter-spacing: 0.04em;
     text-shadow: 0 2px 20px rgba(0,0,0,0.5);
 }
@@ -245,19 +218,24 @@ img {
     letter-spacing: 0.1em;
     text-transform: uppercase;
     background: var(--color-white);
+    color: var(--color-primary);
     border-radius: 50px;
     text-decoration: none;
     transition: all 0.25s ease;
     box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    background: var(--color-white);
+    color: var(--color-primary);
 }
 
 .hero-btn:hover {
     transform: translateY(-2px);
     box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+    background: var(--color-primary);
+    color: var(--color-white);
 }
 
 /* =============================================================================
-   SECTION GEMEINSAM – Abstände & Überschriften
+   SECTIONS – gemeinsam
 ============================================================================= */
 main > section {
     margin: 0 40px 50px;
@@ -293,7 +271,7 @@ main > section h2::after {
    ABOUT US
 ============================================================================= */
 .about-us {
-    background-color: var(--color-section-bg) !important;
+    background-color: var(--color-section-bg);
 }
 
 .about-us .about-us__sadrzaj {
@@ -303,14 +281,12 @@ main > section h2::after {
 }
 
 .about-us .clickForMore {
-    text-align: center;
     margin-top: 24px;
     display: flex;
     justify-content: flex-end;
 }
 
 .clickForMore a {
-    text-decoration: none;
     color: var(--color-white);
     background-color: var(--color-primary);
     padding: 10px 20px;
@@ -327,14 +303,10 @@ main > section h2::after {
 }
 
 /* =============================================================================
-   MENU SECTION – Karten
+   MENU SECTION
 ============================================================================= */
 .menu-section {
-    background-color: var(--color-bg) !important;
-}
-
-.menu-section h2 {
-    grid-column: 1 / -1;
+    background-color: var(--color-bg);
 }
 
 .menu-grid {
@@ -345,7 +317,7 @@ main > section h2::after {
 }
 
 .menu-item {
-    background: var(--color-white);
+    background: var(--color-black);
     border-radius: var(--radius-md);
     overflow: hidden;
     border: 1px solid var(--color-border);
@@ -480,10 +452,8 @@ main > section h2::after {
     font-weight: 600;
 }
 
-/* Gumb "Pogledaj ceo meni" */
 .menu-section__vise,
 .recenzije-section__vise {
-    grid-column: 1 / -1;
     text-align: center;
     margin-top: 20px;
 }
@@ -508,20 +478,20 @@ main > section h2::after {
 }
 
 /* =============================================================================
-   RECENZIJE – Reviews
+   RECENZIJE
 ============================================================================= */
 .recenzije-section {
-    background-color: var(--color-primary) !important;
-    border-color: var(--color-primary-light) !important;
+    background-color: var(--color-primary);
+    border-color: var(--color-primary-light);
 }
 
 .recenzije-section h2 {
-    color: var(--color-accent-light) !important;
-    border-bottom-color: rgba(255,255,255,0.2) !important;
+    color: var(--color-accent-light);
+    border-bottom-color: rgba(255,255,255,0.2);
 }
 
 .recenzije-section h2::after {
-    background: var(--color-accent-light) !important;
+    background: var(--color-accent-light);
 }
 
 .recenzije-grid {
@@ -582,10 +552,10 @@ main > section h2::after {
 }
 
 /* =============================================================================
-   VESTI – News
+   VESTI
 ============================================================================= */
 .vesti-section {
-    background-color: var(--color-bg) !important;
+    background-color: var(--color-bg);
 }
 
 .vesti-grid {
@@ -674,7 +644,7 @@ main > section h2::after {
    KONTAKT
 ============================================================================= */
 .kontakt-section {
-    background-color: var(--color-section-bg) !important;
+    background-color: var(--color-section-bg);
 }
 
 .kontakt-grid {
@@ -725,6 +695,8 @@ footer {
     z-index: 1;
     box-shadow: 0px -5px 12px 0px rgba(0,0,0,0.4);
     margin: 0;
+    background-color: var(--color-bg-dark);
+    color: var(--color-white);
 }
 
 footer p {
@@ -733,6 +705,27 @@ footer p {
     font-size: 0.9rem;
     letter-spacing: 0.04em;
     opacity: 0.85;
+}
+
+/* Social Media Links im Footer */
+.footer-social {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 12px;
+}
+
+.footer-social a {
+    color: var(--color-accent-light);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s ease;
+}
+
+.footer-social a:hover {
+    color: var(--color-white);
 }
 
 /* =============================================================================
@@ -779,10 +772,10 @@ footer p {
    404 PAGE
 ============================================================================= */
 .error-404 {
-    padding: 80px 40px !important;
+    padding: 80px 40px;
     text-align: center;
     max-width: 600px;
-    margin: 40px auto !important;
+    margin: 40px auto;
 }
 
 .error-404 h1 {
@@ -803,13 +796,12 @@ footer p {
     display: inline-block;
     padding: 12px 28px;
     background: var(--color-primary);
-    color: var(--color-white) !important;
+    color: var(--color-white);
     border-radius: 50px;
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     transition: background 0.2s ease, transform 0.15s ease;
-    text-decoration: none;
 }
 
 .error-404 a:hover {
