@@ -1,0 +1,245 @@
+/* ================================================
+   'Rezervisanje stola za restorane' Plugin — Stilovi
+   ================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap');
+
+/* ── Sve boje dolaze iz Customizera Tema ── */
+
+/* ── Omotač ── */
+.rr-omotac {
+  max-width: 720px;
+  margin: 2rem auto;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-accent);
+  padding: 3rem 3.5rem;
+  font-family: var(--rr-font-telo);
+  color: var(--color-text);
+  box-shadow: 0 8px 40px rgba(0,0,0,0.07);
+}
+
+/* ── Zaglavlje ── */
+.rr-zaglavlje {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.rr-oznaka {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 0.75rem;
+}
+
+.rr-zaglavlje h2 {
+  font-size: 2.2rem;
+  font-weight: 500;
+  color: var(--color-bg-dark);
+  margin: 0 0 0.75rem;
+  line-height: 1.2;
+}
+
+.rr-zaglavlje p {
+  font-size: 0.9rem;
+  color: var(--color-text-light);
+  font-weight: 300;
+  margin: 0;
+  line-height: 1.7;
+}
+
+/* ── Razdjelnik ── */
+.rr-zaglavlje::after {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: var(--color-accent);
+  margin: 1.5rem auto 0;
+}
+
+/* ── Redovi formulara ── */
+.rr-red {
+  margin-bottom: 1.4rem;
+}
+
+.rr-dve-kolone {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+}
+
+/* ── Polja ── */
+.rr-polje {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.rr-polje label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-light);
+}
+
+.rr-polje label span {
+  color: var(--color-accent);
+}
+
+.rr-opcionalno {
+  color: var(--color-text-light) !important;
+  font-weight: 300 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  font-size: 0.8em !important;
+}
+
+.rr-polje input,
+.rr-polje select,
+.rr-polje textarea {
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  padding: 0.7rem 1rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  width: 100%;
+  box-sizing: border-box;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.rr-polje select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237A5C45' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 2.5rem;
+  cursor: pointer;
+}
+
+.rr-polje input:focus,
+.rr-polje select:focus,
+.rr-polje textarea:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(200,135,58,0.15);
+}
+
+.rr-polje input::placeholder,
+.rr-polje textarea::placeholder {
+  color: var(--color-border);
+}
+
+.rr-polje textarea {
+  resize: vertical;
+  min-height: 90px;
+  line-height: 1.6;
+}
+
+/* ── Dugme ── */
+.rr-dugme {
+  display: block;
+  width: 100%;
+  padding: 0.95rem 2rem;
+  background: var(--color-primary);
+  color: var(--color-bg);
+  border: 1px solid var(--color-primary);
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
+  margin-top: 0.5rem;
+}
+
+.rr-dugme:hover {
+  background: var(--color-accent);
+  color: var(--color-bg-dark);
+  border-color: var(--color-accent);
+}
+
+/* ── Napomena ── */
+.rr-napomena {
+  font-size: 0.75rem;
+  color: var(--color-text-light);
+  text-align: center;
+  margin: 1rem 0 0;
+  font-weight: 300;
+}
+
+/* ── Lista grešaka ── */
+.rr-lista-gresaka {
+  background: #fff5f5;
+  border: 1px solid #f5c6c6;
+  border-radius: 4px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.rr-lista-gresaka p {
+  margin: 0.25rem 0;
+  font-size: 0.85rem;
+  color: #b94a4a;
+}
+
+/* ── Poruka o uspehu ── */
+.rr-uspeh {
+  max-width: 720px;
+  margin: 2rem auto;
+  background: var(--color-section-bg);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-accent);
+  padding: 3rem;
+  text-align: center;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.07);
+}
+
+.rr-uspeh-ikona {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-bg);
+  font-size: 1.5rem;
+  line-height: 56px;
+  margin: 0 auto 1.5rem;
+}
+
+.rr-uspeh h3 {
+  font-size: 1.8rem;
+  color: var(--color-bg-dark);
+  margin: 0 0 0.75rem;
+}
+
+.rr-uspeh p {
+  color: var(--color-text-light);
+  font-weight: 300;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* ── Responzivno ── */
+@media ( max-width: 600px ) {
+  .rr-omotac {
+    padding: 2rem 1.5rem;
+  }
+
+  .rr-dve-kolone {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .rr-zaglavlje h2 {
+    font-size: 1.7rem;
+  }
+}
